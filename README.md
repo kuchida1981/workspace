@@ -1,13 +1,13 @@
 # workspace
 
-個人用の **Claude Code 開発環境** です。
+個人用の **AI エージェント開発環境** です。Claude Code と Antigravity CLI（`agy`）のどちらでも使えます。
 自分の GitHub リポジトリを `repos/` 配下に **git submodule** として束ね、
-このディレクトリをルートに Claude Code を起動して作業します。
+このディレクトリをルートにエージェントを起動して作業します。
 
 ## なにを解決するのか
 
 - 🔗 **横断作業**: 複数のリポジトリを 1 つのルートから横断して開発・調査できる
-- 🧩 **共通のコマンド / スキル**: よく使う手順を `.claude/` に置き、どのリポの作業でも使える
+- 🧩 **共通のコマンド / スキル**: よく使う手順をスキルにして、どのリポの作業でも、どちらのツールからでも使える
 - 🧠 **ナレッジの蓄積**: コードから読み取れない知見を [docs/knowledge/](docs/knowledge/) に貯める
 - 💻 **環境の再現**: 別のマシンでも clone して `make init` すれば同じ環境になる
 
@@ -19,7 +19,7 @@
 git clone git@github.com:kuchida1981/workspace.git
 cd workspace
 make init     # 全サブモジュールを取得し、既定ブランチの最新に乗せる
-claude
+claude        # または agy
 ```
 
 利用可能なタスクは `make` で一覧できます。
@@ -48,7 +48,7 @@ rm -rf .git/modules/<name>
 作業を始める前にサブモジュールを最新化します。
 
 ```bash
-/start <やりたいこと>   # Claude Code 上で: 最新化 + ブリーフィング
+/start <やりたいこと>   # Claude Code / agy 上で: 最新化 + ブリーフィング
 /sync                  # 最新化のみ
 make sync              # シェルから
 ```
@@ -81,6 +81,21 @@ make sync              # シェルから
 **消えてほしくない作業は push しておきます。** sync は origin にあるブランチを「生きている」とみなすため、
 未 push のクリーンな作業ブランチは次の sync で既定ブランチへ切り替えられます（ブランチ自体は残ります）。
 
+## Claude Code と agy の両対応
+
+どちらのツールでも同じルールとスキルが効くように、設定を 1 か所にまとめています。
+
+| 対象 | 置き場所（正本） | Claude Code | agy |
+|---|---|---|---|
+| ルール | `AGENTS.md` | `CLAUDE.md` の `@AGENTS.md` で読み込む | `AGENTS.md` を直接読む |
+| スキル / スラッシュコマンド | `.claude/skills/<name>/SKILL.md` | 直接読む | `.agents/skills.json` 経由で読む |
+
+- ルールは `AGENTS.md` に書きます（`CLAUDE.md` には書きません）。
+- スラッシュコマンドもスキルとして作ります。`.claude/commands/` は agy が読まないので使いません。
+- どちらのツールも、workspace のルートで起動してください。agy はリポジトリのルートより上を探さないので、
+  `repos/<name>` の中で起動すると、workspace の `AGENTS.md` とスキルは読まれません。
+- 権限設定（`.claude/settings.json`）と MCP 設定は、ツールごとに別です。
+
 ## submodule のポインタを追跡しない理由
 
 `.gitmodules` の全 submodule に `ignore = all` を付けています。
@@ -88,18 +103,20 @@ make sync              # シェルから
 - 各リポで作業するたびに workspace 側の `git status` に差分が出るノイズを避ける
 - ポインタを commit して、別マシンで意図しないコミットに戻されるのを防ぐ
 
-workspace が commit するのは **`.claude/`・docs・scripts・`.gitmodules`（リポの追加 / 削除）だけ** です。
+workspace が commit するのは **ルール・`.claude/`・`.agents/`・docs・scripts・`.gitmodules`（リポの追加 / 削除）だけ** です。
 普通の clone を gitignore する方式にしないのは、エディタの全文検索から外れて横断作業がしにくくなるためです。
 
 ## ディレクトリ構成
 
 ```
 .
-├── CLAUDE.md            # Claude Code 向けの共通ルール
+├── AGENTS.md            # 共通ルールの正本（agy はこれを読む）
+├── CLAUDE.md            # @AGENTS.md を読み込むだけ（Claude Code 用）
 ├── Makefile
+├── .agents/
+│   └── skills.json      # agy に .claude/skills を読ませる設定
 ├── .claude/
-│   ├── commands/        # /start /sync /reset /branch-status
-│   ├── skills/          # 自作スキル
+│   ├── skills/          # スキル（/start /sync /reset /branch-status など）
 │   └── settings.json    # 共有設定（個人・秘匿設定は settings.local.json、gitignore 済み）
 ├── docs/
 │   ├── CONCEPT.md

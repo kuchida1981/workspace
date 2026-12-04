@@ -1,4 +1,5 @@
 ---
+name: sync
 description: 全サブモジュールを最新化する（生きているブランチは ff / 死んだブランチはマージ先か既定ブランチへ。作業開始前に必須）
 allowed-tools: Bash(make sync), Bash(make:*), Bash(git submodule:*), Bash(git status:*), Bash(git -C:*)
 ---
