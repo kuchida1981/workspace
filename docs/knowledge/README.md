@@ -5,4 +5,4 @@
 
 | ファイル | 内容 |
 |---|---|
-| （まだありません） | |
+| [agy-claude-dual-support.md](agy-claude-dual-support.md) | Claude Code と agy の両方で同じルール・スキルを効かせる仕組みと落とし穴 |

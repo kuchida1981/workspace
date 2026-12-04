@@ -1,4 +1,5 @@
 ---
+name: reset
 description: 全サブモジュールを既定ブランチの最新へ戻す（作業ブランチに関係なく。未コミット変更は stash に退避）
 allowed-tools: Bash(make reset), Bash(make:*), Bash(git -C:*), Bash(git status:*), Bash(git stash:*)
 ---

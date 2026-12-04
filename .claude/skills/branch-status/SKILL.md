@@ -1,4 +1,5 @@
 ---
+name: branch-status
 description: 各サブモジュールが今どのブランチにいるかを一覧する
 allowed-tools: Bash(make branch-status), Bash(make:*), Bash(./scripts/branch-status.sh), Bash(git -C:*)
 ---
