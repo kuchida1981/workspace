@@ -1,0 +1,50 @@
+[submodule "n8n-ops"]
+	path = repos/n8n-ops
+	url = git@github.com:kuchida1981/n8n-ops.git
+	branch = main
+	ignore = all
+[submodule "u-rei-infra"]
+	path = repos/u-rei-infra
+	url = git@github.com:kuchida1981/u-rei-infra.git
+	branch = master
+	ignore = all
+[submodule "u-rei.com-contents"]
+	path = repos/u-rei.com-contents
+	url = git@github.com:kuchida1981/u-rei.com-contents.git
+	branch = main
+	ignore = all
+[submodule "comic-viewer-helper"]
+	path = repos/comic-viewer-helper
+	url = git@github.com:kuchida1981/comic-viewer-helper.git
+	branch = master
+	ignore = all
+[submodule "kuchida1981.github.io"]
+	path = repos/kuchida1981.github.io
+	url = git@github.com:kuchida1981/kuchida1981.github.io.git
+	branch = master
+	ignore = all
+[submodule "antigravity-intern"]
+	path = repos/antigravity-intern
+	url = git@github.com:kuchida1981/antigravity-intern.git
+	branch = main
+	ignore = all
+[submodule "zenn.dev"]
+	path = repos/zenn.dev
+	url = git@github.com:kuchida1981/zenn.dev.git
+	branch = main
+	ignore = all
+[submodule "vaultwarden-ops"]
+	path = repos/vaultwarden-ops
+	url = git@github.com:kuchida1981/vaultwarden-ops.git
+	branch = main
+	ignore = all
+[submodule "resume2"]
+	path = repos/resume2
+	url = git@github.com:kuchida1981/resume2.git
+	branch = master
+	ignore = all
+[submodule "resume1"]
+	path = repos/resume1
+	url = git@github.com:kuchida1981/resume1.git
+	branch = master
+	ignore = all

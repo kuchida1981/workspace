@@ -1,0 +1,10 @@
+# 個人・秘匿設定
+.claude/settings.local.json
+.claude/worktrees/
+.env
+.env.*
+
+# 作業用
+tmp/
+.DS_Store
+__pycache__/
