@@ -6,3 +6,4 @@
 | ファイル | 内容 |
 |---|---|
 | [agy-claude-dual-support.md](agy-claude-dual-support.md) | Claude Code と agy の両方で同じルール・スキルを効かせる仕組みと落とし穴 |
+| [n8n-home-lan-isolation.md](n8n-home-lan-isolation.md) | n8n-home の LAN 隔離方針（Proxmox Firewall + Tailscale ACL）と mp0 のバックアップ・再構築の落とし穴 |
