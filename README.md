@@ -96,6 +96,15 @@ make sync              # シェルから
   `repos/<name>` の中で起動すると、workspace の `AGENTS.md` とスキルは読まれません。
 - 権限設定（`.claude/settings.json`）と MCP 設定は、ツールごとに別です。
 
+## Agent Canvas オートメーション
+
+`workspace` 自身および [.gitmodules](.gitmodules) に登録されている全リポジトリを対象に、Agent Canvas 上で以下の 2 つのオートメーションが稼働しています。
+
+- **自動 PR レビュー**: 5 分ごとに新規の non-draft PR を検出し、コードレビューを自動実行します。
+- **メンション応答（`@openhands`）**: Issue / PR コメントで `@openhands` とメンションすると、Agent Canvas が会話を起動・再開してアクションを実行します。
+
+`.gitmodules` の変更は `master` へ push すると自動で対象に反映されます。詳細は [docs/knowledge/agent-canvas-automations.md](docs/knowledge/agent-canvas-automations.md) を参照してください。
+
 ## submodule のポインタを追跡しない理由
 
 `.gitmodules` の全 submodule に `ignore = all` を付けています。
