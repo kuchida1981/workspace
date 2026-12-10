@@ -48,3 +48,8 @@
 	url = git@github.com:kuchida1981/resume1.git
 	branch = master
 	ignore = all
+[submodule "neko-meshi-logger"]
+	path = repos/neko-meshi-logger
+	url = git@github.com:kuchida1981/neko-meshi-logger.git
+	branch = main
+	ignore = all
