@@ -38,16 +38,6 @@
 	url = git@github.com:kuchida1981/vaultwarden-ops.git
 	branch = main
 	ignore = all
-[submodule "resume2"]
-	path = repos/resume2
-	url = git@github.com:kuchida1981/resume2.git
-	branch = master
-	ignore = all
-[submodule "resume1"]
-	path = repos/resume1
-	url = git@github.com:kuchida1981/resume1.git
-	branch = master
-	ignore = all
 [submodule "neko-meshi-logger"]
 	path = repos/neko-meshi-logger
 	url = git@github.com:kuchida1981/neko-meshi-logger.git
