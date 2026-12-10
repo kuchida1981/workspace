@@ -8,7 +8,7 @@
 Agent Canvas の Automations サービス上で、以下の 2 つの常駐ポーリングが動いています。
 
 1. **自動 PR レビュー**（`GitHub PR Reviewer (workspace repos)`）: 新規の non-draft PR を検出してコードレビュー会話を自動起動する。
-2. **メンション応答**（`GitHub Monitor (workspace repos)`）: Issue / PR コメント内の `@openhands` メンションを検出し、Agent Canvas で実装・調査などのアクションを起動・再開する。
+2. **メンション応答**（`GitHub Monitor (workspace repos)`）: Issue / PR コメント内の `!openhands` トリガーを検出し、Agent Canvas で実装・調査などのアクションを起動・再開する。
 
 どちらも `kuchida1981/workspace` 自身と、GitHub 上の [.gitmodules](../../.gitmodules) に登録されている全リポジトリを動的に対象とします。
 
@@ -40,10 +40,10 @@ Agent Canvas の Automations サービス上で、以下の 2 つの常駐ポー
 ### 3. メンション付きコメントによるアクション（`GitHub Monitor (workspace repos)`）
 
 - **スケジュール**: 毎分（`* * * * *` / `UTC`）
-- **トリガー**: Issue / PR のコメント（`issue_comment`）に含まれる `@openhands` メンション
+- **トリガー**: Issue / PR のコメント（`issue_comment`）に含まれる `!openhands`（大文字・小文字区別なし。GitHub 上に実在する `OpenHands` Organization への `@` メンションリンク化を避けるため `!openhands` を使用）
 - **許可された実行者**: デフォルトでは `GITHUB_PERSONAL_ACCESS_TOKEN` 所有者など許可リスト内のユーザーによるコメントのみ反応します。
 - **挙動**:
-  - メンションを検出すると Agent Canvas 上で OpenHands 会話を起動（同一 Issue / PR で既存の会話があれば再開）し、処理完了後に結果をコメントへ投稿します。
+  - トリガーを検出すると Agent Canvas 上で OpenHands 会話を起動（同一 Issue / PR で既存の会話があれば再開）し、会話リンク（`https://agent-canvas-tp4g6n.tailea696c.ts.net/conversations/<id>`）付きの受付コメントを投稿します。処理完了後に結果をコメントへ投稿します。
   - 新しく追加されたリポジトリの初回ポーリングは、直近 70 秒より後のコメントのみを対象とします。
 
 ## 運用上の注意
