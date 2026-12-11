@@ -74,10 +74,18 @@ make sync              # シェルから
 
 ### コンテナ / PAT 環境（Agent Canvas 等）での利用
 
-`.gitmodules` はローカル開発向けに SSH URL（`git@github.com:...`）で管理していますが、以下の環境ではスクリプト実行時に自動で HTTPS 読み替えとトークン認証を行います（`.gitmodules` や `.git/config` は書き換えません）。
+`.gitmodules` は SSH URL（`git@github.com:...`）で管理しています。SSH 鍵のない環境では、最初に一度だけ次を実行します。
 
-- `origin` が `https://` で clone されている、または SSH 鍵が見当たらない場合（`WS_GIT_PROTOCOL=https|ssh|auto` で明示指定も可）
-- 環境変数 `GITHUB_TOKEN` / `GH_TOKEN` / `GITHUB_PERSONAL_ACCESS_TOKEN` のいずれかが設定されている場合、`GIT_ASKPASS` 経由の認証と `GH_TOKEN` への引き継ぎを自動で行います
+```bash
+make auth   # GH_TOKEN / GITHUB_TOKEN / GITHUB_PERSONAL_ACCESS_TOKEN のいずれかが必要
+make init
+```
+
+- git のグローバル設定に、HTTPS への読み替えと `https://github.com` 限定の credential helper を書きます。サブモジュール内で直接打つ `git push` などにも効きます。
+- トークンは設定ファイルに保存せず、git の実行のたびに環境変数から読みます。
+- `gh` CLI は `GITHUB_PERSONAL_ACCESS_TOKEN` を読まないので、`gh` を使う場合は `GH_TOKEN` も設定してください。
+- グローバル設定が作り直される環境では、作り直すたびに実行が必要です。
+- **SSH 鍵を使うローカル環境では実行しないでください**（以後の接続が HTTPS に切り替わります）。
 
 ### 1 サイクルの流れ
 

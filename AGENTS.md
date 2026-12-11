@@ -47,7 +47,7 @@ checkout してから `make sync` する。全リポを既定ブランチへ戻�
 
 - サブモジュール内でコミット・push しても、workspace 側の `git status` には何も出ない。
   submodule のポインタを workspace に commit しない。
-- workspace が commit するのは `AGENTS.md`・`CLAUDE.md`・`.claude/`・`.agents/`・`docs/`・`scripts/`・`Makefile`・`.gitmodules`
+- workspace が commit するのは `AGENTS.md`・`CLAUDE.md`・`.claude/`・`.agents/`・`docs/`・`scripts/`・`tests/`・`.github/`・`Makefile`・`README.md`・`.gitmodules`
   （リポの追加 / 削除）だけ。
 
 ## ナレッジ / スキル

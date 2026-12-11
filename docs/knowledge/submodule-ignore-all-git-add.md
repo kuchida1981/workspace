@@ -18,5 +18,6 @@
 
 ```bash
 git show --ignore-submodules=none --stat HEAD
-git checkout origin/master -- repos/
+git checkout HEAD~1 -- repos/   # 混入させたのが直前のコミットの場合
+git commit --amend --no-edit    # push 済みなら amend せず、新しいコミットを作る
 ```

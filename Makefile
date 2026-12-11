@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help sync reset add candidates init status branch-status test
+.PHONY: help auth sync reset add candidates init status branch-status test
 
 ## help: タスク一覧を表示
 help:
@@ -7,6 +7,10 @@ help:
 	@echo ""
 	@grep -E '^## ' $(MAKEFILE_LIST) | sed -E 's/^## /  make /'
 	@echo ""
+
+## auth: コンテナ / PAT 環境の認証設定（git グローバル設定を書き換える。ローカルでは不要）
+auth:
+	@./scripts/setup-auth.sh
 
 ## sync: 全サブモジュールを最新化する（作業開始前に実行）
 sync:

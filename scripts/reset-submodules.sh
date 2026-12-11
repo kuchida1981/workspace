@@ -23,8 +23,6 @@ cd "$ROOT"
 # shellcheck source=scripts/_common.sh
 source "$ROOT/scripts/_common.sh"
 
-ws_setup_git_auth
-
 if [[ ! -f .gitmodules ]]; then
   echo "⚠️  .gitmodules がありません。まだサブモジュールが登録されていない可能性があります。"
   echo "    make add REPO=owner/name で追加してください。"

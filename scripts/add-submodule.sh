@@ -15,11 +15,6 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-# shellcheck source=scripts/_common.sh
-source "$ROOT/scripts/_common.sh"
-
-ws_setup_git_auth
-
 if [[ $# -eq 0 ]]; then
   echo "使い方: make add REPO=\"owner/name [owner/name ...]\"（owner 省略時は自分）" >&2
   echo "        未登録の自分のリポジトリは make candidates で確認できます。" >&2
