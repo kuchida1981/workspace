@@ -43,3 +43,8 @@
 	url = git@github.com:kuchida1981/neko-meshi-logger.git
 	branch = main
 	ignore = all
+[submodule "video-ratings"]
+	path = repos/video-ratings
+	url = git@github.com:kuchida1981/video-ratings.git
+	branch = main
+	ignore = all
