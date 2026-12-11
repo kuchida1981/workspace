@@ -5,6 +5,16 @@
 自分のリポジトリを `repos/` 配下に git submodule として束ねたハブであり、ここをルートに複数リポを横断して作業します。
 考え方は [docs/CONCEPT.md](docs/CONCEPT.md) を参照。
 
+## コンテナ環境（Agent Canvas 等）の認証
+
+SSH 鍵がなく、環境変数 `GITHUB_PERSONAL_ACCESS_TOKEN` がある環境だけが対象です。
+SSH 鍵を使うローカル環境では、どちらも行わないでください。
+
+- 最初の git 操作の前に `git config --global --get-all credential.https://github.com.helper` を実行し、
+  何も出なければ `make auth` を実行する（コンテナを作り直すと設定は消える）。
+- `gh` は `GITHUB_PERSONAL_ACCESS_TOKEN` を読まないので、
+  `GH_TOKEN="$GITHUB_PERSONAL_ACCESS_TOKEN" gh ...` の形で実行する。トークンの値は出力しない。
+
 ## 作業開始前にサブモジュールを最新化する
 
 調査・実装に着手する前に、まず最新化してください（ユーザーがスキップを指示した場合を除く）。
@@ -47,7 +57,7 @@ checkout してから `make sync` する。全リポを既定ブランチへ戻�
 
 - サブモジュール内でコミット・push しても、workspace 側の `git status` には何も出ない。
   submodule のポインタを workspace に commit しない。
-- workspace が commit するのは `AGENTS.md`・`CLAUDE.md`・`.claude/`・`.agents/`・`docs/`・`scripts/`・`Makefile`・`.gitmodules`
+- workspace が commit するのは `AGENTS.md`・`CLAUDE.md`・`.claude/`・`.agents/`・`docs/`・`scripts/`・`tests/`・`.github/`・`Makefile`・`README.md`・`.gitmodules`
   （リポの追加 / 削除）だけ。
 
 ## ナレッジ / スキル

@@ -70,6 +70,22 @@ make sync              # シェルから
 |---|---|
 | `make status` / `/branch-status` | 各リポのブランチ・ahead/behind・dirty を一覧 |
 | `make reset` / `/reset` | 全リポを既定ブランチの最新へ戻す（未コミット変更は stash に退避） |
+| `make test` | `scripts/` の動作テストを実行 |
+
+### コンテナ / PAT 環境（Agent Canvas 等）での利用
+
+`.gitmodules` は SSH URL（`git@github.com:...`）で管理しています。SSH 鍵のない環境では、最初に一度だけ次を実行します。
+
+```bash
+make auth   # GH_TOKEN / GITHUB_TOKEN / GITHUB_PERSONAL_ACCESS_TOKEN のいずれかが必要
+make init
+```
+
+- git のグローバル設定に、HTTPS への読み替えと `https://github.com` 限定の credential helper を書きます。サブモジュール内で直接打つ `git push` などにも効きます。
+- トークンは設定ファイルに保存せず、git の実行のたびに環境変数から読みます。
+- `gh` CLI は `GITHUB_PERSONAL_ACCESS_TOKEN` を読まないので、`gh` を使う場合は `GH_TOKEN` も設定してください。
+- グローバル設定が作り直される環境では、作り直すたびに実行が必要です。
+- **SSH 鍵を使うローカル環境では実行しないでください**（以後の接続が HTTPS に切り替わります）。
 
 ### 1 サイクルの流れ
 
@@ -131,5 +147,6 @@ workspace が commit するのは **ルール・`.claude/`・`.agents/`・docs�
 │   ├── CONCEPT.md
 │   └── knowledge/       # ナレッジ
 ├── scripts/             # make から呼ぶスクリプト
+├── tests/               # スクリプトのテスト
 └── repos/               # submodule 置き場
 ```

@@ -6,7 +6,8 @@
       "Bash(make status)",
       "Bash(make branch-status)",
       "Bash(make candidates)",
-      "Bash(make help)"
+      "Bash(make help)",
+      "Bash(make test)"
     ]
   }
 }
