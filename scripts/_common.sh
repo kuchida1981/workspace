@@ -54,7 +54,8 @@ ws_should_use_https() {
       ;;
     *)
       echo "  ⚠ 未知の WS_GIT_PROTOCOL=$mode（auto として扱います）" >&2
-      return 1
+      WS_GIT_PROTOCOL=auto ws_should_use_https
+      return $?
       ;;
   esac
 }

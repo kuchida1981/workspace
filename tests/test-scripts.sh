@@ -108,6 +108,26 @@ test_git_auth_ssh_override() {
   [[ -z "${GIT_ASKPASS:-}" ]] || { echo "  ❌ GIT_ASKPASS should not be set in ssh mode" >&2; return 1; }
 }
 
+# 3. 未知の WS_GIT_PROTOCOL 指定時は auto 判定へフォールバックすること
+test_git_auth_invalid_protocol_fallback_to_auto() {
+  local dir="$TMP_BASE/auth-invalid"
+  mkdir -p "$dir"
+  git -C "$dir" init -q
+  git -C "$dir" remote add origin "https://github.com/example/workspace.git"
+
+  cd "$dir"
+  # shellcheck source=scripts/_common.sh
+  source "$ROOT/scripts/_common.sh"
+
+  local before_count="$GIT_CONFIG_COUNT"
+  export WS_GIT_PROTOCOL="invalid-mode"
+  local warn_out
+  warn_out="$(ws_should_use_https 2>&1)"
+  assert_contains "$warn_out" "auto として扱います" "should warn on unknown WS_GIT_PROTOCOL"
+  ws_setup_git_auth 2>/dev/null
+  (( GIT_CONFIG_COUNT > before_count )) || { echo "  ❌ unknown WS_GIT_PROTOCOL should fall back to auto (https for https origin)" >&2; return 1; }
+}
+
 # テスト用の hub + submodule(sub-a) 環境を構築し、ワークスペースパスを返す
 setup_workspace_fixture() {
   local base="$1"
@@ -289,6 +309,7 @@ test_branch_status_output() {
 
 run_test test_git_auth_https_and_pat
 run_test test_git_auth_ssh_override
+run_test test_git_auth_invalid_protocol_fallback_to_auto
 run_test test_init_and_sync_lifecycle
 run_test test_reset_stashes_dirty_and_returns_to_default
 run_test test_branch_status_output
