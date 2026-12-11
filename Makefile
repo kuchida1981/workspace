@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help sync reset add candidates init status branch-status
+.PHONY: help sync reset add candidates init status branch-status test
 
 ## help: タスク一覧を表示
 help:
@@ -34,3 +34,7 @@ status:
 
 ## branch-status: status のエイリアス
 branch-status: status
+
+## test: スクリプト群のテストを実行する
+test:
+	@./tests/test-scripts.sh

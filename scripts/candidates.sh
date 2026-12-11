@@ -9,11 +9,17 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+# shellcheck source=scripts/_common.sh
+source "$ROOT/scripts/_common.sh"
+
+ws_setup_git_auth
 
 owner="${1:-$(gh api user -q .login)}"
 registered="$(git config -f .gitmodules --get-regexp '\.url$' 2>/dev/null | awk '{print $2}' || true)"
-# workspace 自身も候補から外す
-registered+=$'\n'"$(git remote get-url origin 2>/dev/null || true)"
+# workspace 自身も候補から外す（origin が https:// でも sshUrl と比較できるよう正規化）
+origin_url="$(git remote get-url origin 2>/dev/null || true)"
+origin_url="${origin_url/https:\/\/github.com\//git@github.com:}"
+registered+=$'\n'"$origin_url"
 
 printf '%-40s %-12s %s\n' "REPO" "PUSHED" "DESCRIPTION"
 printf '%-40s %-12s %s\n' "----" "------" "-----------"
