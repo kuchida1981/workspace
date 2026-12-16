@@ -48,3 +48,8 @@
 	url = git@github.com:kuchida1981/video-ratings.git
 	branch = main
 	ignore = all
+[submodule "nvchad-settings"]
+	path = repos/nvchad-settings
+	url = git@github.com:kuchida1981/nvchad-settings.git
+	branch = main
+	ignore = all
